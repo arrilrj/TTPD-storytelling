@@ -1457,3 +1457,23 @@ body.cursor-hidden .cursor-halo {
   transition-delay: 2800ms !important;
 }
 
+/* ── faster breathing (5s cycle instead of 7s) ── */
+.scene--end.active .end-line--1 {
+  animation: textBreathe 5s 1.4s ease-in-out infinite;
+}
+.scene--end.active .end-line--2 {
+  animation: textBreathe 5s 2.8s ease-in-out infinite;
+}
+.scene--end.active .end-line--3 {
+  animation: textBreathe 5s 4s ease-in-out infinite;
+}
+@keyframes textBreathe {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.82;
+  }
+}
+
