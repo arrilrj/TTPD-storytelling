@@ -96,3 +96,12 @@
     })();
   } else body.classList.add("cursor-hidden");
 
+  /* ── FLASH ── */
+  function fireFlash(type) {
+    const f = document.querySelector(".flash");
+    if (!f) return;
+    f.className = "flash";
+    void f.offsetWidth;
+    f.classList.add(`fire-${type || "white"}`);
+  }
+
