@@ -429,3 +429,60 @@
       c.addEventListener("click", () => c.classList.toggle("open")),
     );
 
+  /* ── hold ── */
+  const holdScene = document.querySelector(".scene--hold"),
+    holdTarget = document.querySelector(".hold-target"),
+    holdRF = document.querySelector(".hold-ring-fill"),
+    holdImg = document.querySelector(".hold-image"),
+    RL = 452;
+  if (holdScene && holdTarget && holdRF) {
+    let hs = null,
+      hr = null,
+      hc = false;
+    function hs2(ts) {
+      if (!hs) hs = ts;
+      const p = Math.min((ts - hs) / 1500, 1);
+      holdRF.style.strokeDashoffset = String(RL * (1 - p));
+      if (holdImg) holdImg.style.opacity = String(0.22 + p * 0.6);
+      if (p >= 1 && !hc) {
+        hc = true;
+        setTimeout(advance, 300);
+        return;
+      }
+      if (p < 1) hr = requestAnimationFrame(hs2);
+    }
+    function sh(e) {
+      e.preventDefault();
+      if (hc || scenes[current] !== holdScene) return;
+      hs = null;
+      cancelAnimationFrame(hr);
+      hr = requestAnimationFrame(hs2);
+    }
+    function rh() {
+      if (hc) return;
+      cancelAnimationFrame(hr);
+      let c = parseFloat(holdRF.style.strokeDashoffset || RL);
+      (function r() {
+        c = Math.min(c + 14, RL);
+        holdRF.style.strokeDashoffset = String(c);
+        if (holdImg)
+          holdImg.style.opacity = String(0.22 + Math.max(1 - c / RL, 0) * 0.6);
+        if (c < RL) requestAnimationFrame(r);
+      })();
+    }
+    holdTarget.addEventListener("mousedown", sh);
+    holdTarget.addEventListener("touchstart", sh, { passive: false });
+    ["mouseup", "mouseleave"].forEach((e) =>
+      holdTarget.addEventListener(e, rh),
+    );
+    ["touchend", "touchcancel"].forEach((e) =>
+      holdTarget.addEventListener(e, rh),
+    );
+    holdScene.resetGate = () => {
+      hc = false;
+      cancelAnimationFrame(hr);
+      holdRF.style.strokeDashoffset = String(RL);
+      if (holdImg) holdImg.style.opacity = ".22";
+    };
+  }
+
