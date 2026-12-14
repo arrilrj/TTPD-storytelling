@@ -565,3 +565,44 @@ body.cursor-hidden .cursor-halo {
   transform: translateY(0);
 }
 
+/* ═══ SCENE 01 ═══ */
+.scene#scene-01 {
+  background: var(--black);
+}
+#scene-01 .reveal-mask {
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+.ghost-word {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: clamp(6rem, 22vw, 18rem);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(237, 235, 231, 0.05);
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 0;
+}
+.intro-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(60vw, 560px);
+  height: min(60vw, 560px);
+  transform: translate(-50%, -50%);
+  border: 1px dashed rgba(167, 158, 143, 0.15);
+  border-radius: 50%;
+  pointer-events: none;
+  animation: introSpin 60s linear infinite;
+}
+@keyframes introSpin {
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
