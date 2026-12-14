@@ -287,3 +287,19 @@
     }
   });
 
+  /* ── parallax ── */
+  const parallaxScene = document.querySelector(".scene--parallax");
+  if (parallaxScene && !isTouch) {
+    document.addEventListener("mousemove", (e) => {
+      if (scenes[current] !== parallaxScene) return;
+      const cx = innerWidth / 2,
+        cy = innerHeight / 2,
+        dx = (e.clientX - cx) / cx,
+        dy = (e.clientY - cy) / cy;
+      parallaxScene.querySelectorAll("[data-depth]").forEach((l) => {
+        const d = parseFloat(l.dataset.depth) || 0.1;
+        l.style.transform = `translate3d(${dx * d * -60}px,${dy * d * -60}px,0)`;
+      });
+    });
+  }
+
