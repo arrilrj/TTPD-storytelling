@@ -422,3 +422,10 @@
     };
   }
 
+  /* ── fragments ── */
+  document
+    .querySelectorAll(".fragment-card")
+    .forEach((c) =>
+      c.addEventListener("click", () => c.classList.toggle("open")),
+    );
+
