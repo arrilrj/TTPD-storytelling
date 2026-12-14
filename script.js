@@ -105,3 +105,76 @@
     f.classList.add(`fire-${type || "white"}`);
   }
 
+  /* ── SCENES ── */
+  const scenes = Array.from(document.querySelectorAll(".scene"));
+  const dots = Array.from(document.querySelectorAll(".dot"));
+  const currentLabel = document.querySelector(".progress-current");
+  let current = 0,
+    animating = false,
+    armedAt = Date.now();
+
+  function isLightScene(s) {
+    return s.id === "scene-09";
+  }
+  function updateProgress() {
+    if (currentLabel)
+      currentLabel.textContent = scenes[current].dataset.scene.padStart(2, "0");
+    dots.forEach((d, i) => {
+      d.classList.toggle("active", i === current);
+      if (i <= current) d.classList.add("visited");
+    });
+    body.classList.toggle("on-light", isLightScene(scenes[current]));
+  }
+  function goTo(index) {
+    if (animating || index === current || index < 0 || index >= scenes.length)
+      return;
+    animating = true;
+    const from = scenes[current],
+      to = scenes[index];
+    const tt = to.dataset.t || "scale",
+      ft = to.dataset.flash || "white",
+      p = TRANS_MAP[tt] || TRANS_MAP.scale;
+    scenes.forEach((s) => {
+      ENTER_CLASSES.forEach((c) => s.classList.remove(c));
+      EXIT_CLASSES.forEach((c) => s.classList.remove(c));
+    });
+    LB_CLASSES.forEach((c) => body.classList.remove(c));
+    from.classList.remove("active");
+    from.classList.add("prev", `exit-${tt}`);
+    to.classList.remove("prev");
+    to.classList.add(`enter-${tt}`);
+    requestAnimationFrame(() => to.classList.add("active"));
+    fireFlash(ft);
+    body.classList.add("transitioning", p.lb);
+    setTimeout(() => {
+      body.classList.remove("transitioning");
+      LB_CLASSES.forEach((c) => body.classList.remove(c));
+    }, p.dur + 200);
+    current = index;
+    armedAt = Date.now();
+    updateProgress();
+    setTimeout(() => {
+      animating = false;
+    }, p.dur + 100);
+  }
+  function advance() {
+    if (current < scenes.length - 1) goTo(current + 1);
+  }
+  function gateOf(i) {
+    return scenes[i].dataset.gate;
+  }
+  function isArmed() {
+    return Date.now() - armedAt > 550;
+  }
+
+  scenes[0].classList.add("active");
+  updateProgress();
+  dots.forEach((d, i) =>
+    d.addEventListener("click", () => {
+      if (d.classList.contains("visited")) goTo(i);
+    }),
+  );
+  document
+    .querySelector(".skip")
+    ?.addEventListener("click", () => goTo(scenes.length - 1));
+
