@@ -937,3 +937,73 @@ body.cursor-hidden .cursor-halo {
   color: var(--cream);
 }
 
+/* ═══ SCENE 07 ═══ */
+.scene--hold {
+  background: var(--black);
+  flex-direction: column;
+  gap: 26px;
+}
+.hold-image {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  background-image:
+    linear-gradient(rgba(38, 33, 29, 0.9), rgba(38, 33, 29, 0.9)),
+    linear-gradient(180deg, var(--brown), var(--black));
+  opacity: 0.22;
+  transition: opacity 200ms linear;
+  z-index: 0;
+}
+.hold-wrap {
+  position: relative;
+  width: 170px;
+  height: 170px;
+  z-index: 2;
+}
+.hold-ring {
+  position: absolute;
+  inset: 0;
+  transform: rotate(-90deg);
+}
+.hold-ring-track,
+.hold-ring-fill {
+  fill: none;
+  stroke-width: 1;
+}
+.hold-ring-track {
+  stroke: rgba(167, 158, 143, 0.25);
+}
+.hold-ring-fill {
+  stroke: var(--cream);
+  stroke-linecap: round;
+  stroke-dasharray: 452;
+  stroke-dashoffset: 452;
+}
+.hold-target {
+  position: absolute;
+  inset: 14px;
+  border-radius: 50%;
+  background: rgba(237, 235, 231, 0.04);
+  border: 1px solid rgba(237, 235, 231, 0.18);
+  color: var(--cream);
+  cursor: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    background 300ms var(--ease-soft),
+    transform 200ms var(--ease-soft);
+}
+.hold-target:active {
+  transform: scale(0.97);
+}
+.hold-label {
+  font-size: 1.25rem;
+  letter-spacing: 0.04em;
+}
+.instruction--under {
+  position: relative;
+  z-index: 2;
+}
+
