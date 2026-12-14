@@ -189,3 +189,57 @@
     { passive: false },
   );
 
+  /* ── SCENE 10: wheel-brighten ── */
+  let finalBrightness = 0.1;
+  const finalScene = document.querySelector(".scene--final");
+  const brightenImage = document.querySelector(".brighten-image");
+  const ghostFragments = document.querySelector(".ghost-fragments");
+  const finalLayers = finalScene
+    ? Array.from(finalScene.querySelectorAll(".final-layer[data-threshold]"))
+    : [];
+  const INIT_B = 0.1;
+
+  function updateFinal(b) {
+    if (!brightenImage) return;
+    brightenImage.style.filter = `brightness(${b})`;
+    if (ghostFragments)
+      ghostFragments.style.opacity = String(Math.min(b * 0.2, 0.18));
+    if (finalScene) {
+      finalScene.classList.toggle("bright", b > 0.4);
+      finalScene.classList.toggle("blinding", b > 0.9);
+    }
+    finalLayers.forEach((l) => {
+      if (b >= parseFloat(l.dataset.threshold)) l.classList.add("revealed");
+    });
+  }
+  function resetFinal() {
+    finalBrightness = INIT_B;
+    if (brightenImage) brightenImage.style.filter = `brightness(${INIT_B})`;
+    if (ghostFragments) ghostFragments.style.opacity = "0";
+    if (finalScene) finalScene.classList.remove("bright", "blinding");
+    finalLayers.forEach((l) => l.classList.remove("revealed"));
+  }
+  if (brightenImage) brightenImage.style.filter = `brightness(${INIT_B})`;
+
+  document.addEventListener(
+    "wheel",
+    (e) => {
+      if (
+        animating ||
+        !isArmed() ||
+        gateOf(current) !== "wheel-brighten" ||
+        scenes[current] !== finalScene
+      )
+        return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      finalBrightness = Math.min(
+        finalBrightness + Math.abs(e.deltaY) * 0.0022,
+        1.4,
+      );
+      updateFinal(finalBrightness);
+      if (finalBrightness >= 1.2) advance();
+    },
+    { passive: false, capture: true },
+  );
+
