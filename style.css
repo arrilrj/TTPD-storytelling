@@ -508,3 +508,60 @@ body.cursor-hidden .cursor-halo {
   transition-duration: 700ms, 700ms, 700ms;
 }
 
+/* ═══ TYPE ═══ */
+.serif {
+  font-family: var(--serif);
+  font-weight: 400;
+}
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--taupe);
+  margin-bottom: 22px;
+}
+.hero-line {
+  font-size: clamp(2.8rem, 9vw, 7.2rem);
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+  text-align: center;
+  text-shadow: 0 0 60px rgba(237, 235, 231, 0.08);
+}
+.instruction {
+  margin-top: 22px;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gray);
+}
+.hairline {
+  width: 64px;
+  height: 1px;
+  margin: 22px auto;
+  background: linear-gradient(90deg, transparent, var(--taupe), transparent);
+  border: none;
+}
+.hairline--center {
+  margin: 26px auto;
+}
+.subtitle {
+  font-style: italic;
+  font-size: clamp(0.95rem, 1.6vw, 1.15rem);
+  color: var(--taupe);
+  max-width: 520px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+.word-in {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 900ms var(--ease-soft),
+    transform 900ms var(--ease-soft);
+  transition-delay: calc(var(--i, 0) * 140ms);
+}
+.scene.active .word-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
