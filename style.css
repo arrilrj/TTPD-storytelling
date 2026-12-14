@@ -606,3 +606,87 @@ body.cursor-hidden .cursor-halo {
   }
 }
 
+/* ═══ SCENE 02 ═══ */
+.scene--image {
+  background: var(--brown);
+  justify-content: flex-start;
+}
+.scene--image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at 20% 50%,
+    rgba(180, 140, 80, 0.07),
+    transparent 65%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+.image-frame {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.image-frame--02 {
+  right: -8%;
+  left: 22%;
+  top: -6%;
+  bottom: -6%;
+}
+.ph-image {
+  position: absolute;
+  inset: -6%;
+  background-color: var(--taupe);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-blend-mode: multiply;
+  filter: saturate(0.85) contrast(1.03);
+  transform: scale(1.1);
+}
+.image-frame--02 .ph-image {
+  background-image:
+    linear-gradient(135deg, rgba(47, 42, 36, 0.15), rgba(38, 33, 29, 0.55)),
+    linear-gradient(160deg, var(--taupe), var(--gray));
+}
+.kenburns {
+  animation: kenburns 14s ease-in-out infinite alternate;
+}
+@keyframes kenburns {
+  0% {
+    transform: scale(1.1) translate(0, 0);
+  }
+  100% {
+    transform: scale(1.22) translate(-1.5%, -1%);
+  }
+}
+.scene-copy {
+  position: relative;
+  z-index: 2;
+  max-width: 400px;
+}
+.scene-copy--left {
+  margin-right: auto;
+}
+.scene-copy--right {
+  margin-left: auto;
+  text-align: right;
+}
+.scene-copy--center {
+  text-align: center;
+  margin: 0 auto;
+}
+.scene-copy--above {
+  position: relative;
+  z-index: 5;
+}
+.body-line {
+  font-size: clamp(1.15rem, 2.5vw, 1.6rem);
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--cream);
+}
+
