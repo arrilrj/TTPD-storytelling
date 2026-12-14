@@ -1360,3 +1360,89 @@ body.cursor-hidden .cursor-halo {
   opacity: 0.15;
 }
 
+/* ═══════════════════════════════════════════════════════
+   SCENE 11 — THE ENDING  (faster pacing)
+   
+   Timeline (was → now):
+   Line 1:   900ms  →  500ms
+   Line 2:  3200ms  → 1600ms
+   Line 3:  5800ms  → 2800ms
+   Sigil:   8500ms  → 4000ms
+   Restart: 12000ms → 5800ms
+   Line draw:  4s    →  2.2s
+   Vignette:  2s    →  0.8s
+   Image:    1.5s  →  0.6s
+   Breathing: 7s    →  5s cycle
+═══════════════════════════════════════════════════════ */
+.scene--end {
+  background: var(--cream);
+  color: var(--black);
+  flex-direction: column;
+}
+.scene--end::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at 50% 50%,
+    transparent 40%,
+    rgba(167, 158, 143, 0.1) 100%
+  );
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+}
+.scene--end.active::before {
+  animation: endVignette 8s 0.8s ease-out forwards;
+}
+@keyframes endVignette {
+  to {
+    opacity: 1;
+  }
+}
+
+.scene--end.active .bg-image--end {
+  animation: endImageForm 10s 0.6s ease-out forwards;
+}
+@keyframes endImageForm {
+  to {
+    opacity: 0.16;
+  }
+}
+
+.end-line-draw {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 1px;
+  background: var(--brown);
+  transform: translate(-50%, -50%);
+  opacity: 0.12;
+  z-index: 1;
+  pointer-events: none;
+}
+.scene--end.active .end-line-draw {
+  animation: lineDraw 4.5s 2.2s var(--ease-soft) forwards;
+}
+@keyframes lineDraw {
+  to {
+    width: min(70vw, 520px);
+  }
+}
+
+.end-copy {
+  text-align: center;
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+}
+.end-line {
+  font-size: clamp(1.6rem, 4vw, 2.6rem);
+  color: var(--black);
+  line-height: 1.35;
+}
+
