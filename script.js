@@ -274,3 +274,16 @@
     else if (g === "move") advance();
   });
 
+  /* ── move / keyboard ── */
+  document.addEventListener("mousemove", () => {
+    if (!animating && isArmed() && gateOf(current) === "move") advance();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (["ArrowDown", "PageDown", " "].includes(e.key)) {
+      e.preventDefault();
+      if (animating || !isArmed()) return;
+      const g = gateOf(current);
+      if (g === "wheel" || g === "move") advance();
+    }
+  });
+
