@@ -1477,3 +1477,44 @@ body.cursor-hidden .cursor-halo {
   }
 }
 
+/* ── sigil appears sooner ── */
+.end-sigil {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 32px;
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 900ms var(--ease-soft),
+    transform 900ms var(--ease-soft);
+  transition-delay: 4000ms !important;
+}
+.scene--end.active .end-sigil {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.end-sigil-line {
+  display: block;
+  width: 36px;
+  height: 1px;
+  background: var(--gray);
+}
+.scene--end.active .end-sigil .end-sigil-line {
+  animation: sigilLineGrow 1.2s 4.8s var(--ease-soft) forwards;
+}
+@keyframes sigilLineGrow {
+  to {
+    width: 56px;
+  }
+}
+
+.end-sigil-text {
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gray);
+  white-space: nowrap;
+}
+
