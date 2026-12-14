@@ -104,3 +104,171 @@ body.transitioning.lb-none .letterbox {
   height: 0;
 }
 
+.cursor-dot,
+.cursor-halo {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 100;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  will-change: transform;
+}
+.cursor-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--cream);
+  transition:
+    background 200ms var(--ease-soft),
+    width 200ms var(--ease-soft),
+    height 200ms var(--ease-soft);
+}
+.cursor-halo {
+  width: 40px;
+  height: 40px;
+  background: radial-gradient(
+    circle,
+    rgba(237, 235, 231, 0.4) 0%,
+    rgba(237, 235, 231, 0) 70%
+  );
+  filter: blur(2px);
+  transition:
+    width 260ms var(--ease-soft),
+    height 260ms var(--ease-soft),
+    opacity 260ms var(--ease-soft),
+    background 300ms var(--ease-soft);
+}
+body.on-light .cursor-halo {
+  background: radial-gradient(
+    circle,
+    rgba(47, 42, 36, 0.28) 0%,
+    rgba(47, 42, 36, 0) 70%
+  );
+}
+body.on-light .cursor-dot {
+  background: var(--brown);
+}
+body.cursor-active .cursor-halo {
+  width: 70px;
+  height: 70px;
+  opacity: 0.95;
+}
+body.cursor-hidden .cursor-dot,
+body.cursor-hidden .cursor-halo {
+  opacity: 0;
+}
+@media (hover: none) {
+  .cursor-dot,
+  .cursor-halo {
+    display: none;
+  }
+  body {
+    cursor: auto;
+  }
+}
+
+.flash {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  opacity: 0;
+  pointer-events: none;
+}
+.flash.fire-white {
+  background: var(--cream);
+  animation: flashWhite 750ms ease-out;
+}
+@keyframes flashWhite {
+  0% {
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.92;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+.flash.fire-black {
+  background: #000;
+  animation: flashBlack 800ms ease-out;
+}
+@keyframes flashBlack {
+  0% {
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.88;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+.flash.fire-warm {
+  background: #5a4a38;
+  animation: flashWarm 850ms ease-out;
+}
+@keyframes flashWarm {
+  0% {
+    opacity: 0;
+  }
+  14% {
+    opacity: 0.72;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+.flash.fire-subtle {
+  background: var(--cream);
+  animation: flashSubtle 600ms ease-out;
+}
+@keyframes flashSubtle {
+  0% {
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.22;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+.flash.fire-hard {
+  background: var(--cream);
+  animation: flashHard 380ms ease-out;
+}
+@keyframes flashHard {
+  0% {
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  35% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+.flash.fire-to-light {
+  background: var(--cream);
+  animation: flashToLight 1400ms ease-out;
+}
+@keyframes flashToLight {
+  0% {
+    opacity: 0;
+  }
+  18% {
+    opacity: 1;
+  }
+  60% {
+    opacity: 0.6;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
