@@ -486,3 +486,30 @@
     };
   }
 
+  /* ── tilt ── */
+  const iScene = document.querySelector(".scene--interactive"),
+    tFrame = document.querySelector(".tilt-frame"),
+    tImg = document.querySelector(".tilt-image");
+  if (iScene && tFrame && tImg) {
+    if (!isTouch) {
+      tFrame.addEventListener("mousemove", (e) => {
+        const r = tFrame.getBoundingClientRect();
+        tImg.style.transform = `scale(1.08) translate(${((e.clientX - r.left) / r.width - 0.5) * -18}px,${((e.clientY - r.top) / r.height - 0.5) * -18}px)`;
+      });
+      tFrame.addEventListener("mouseleave", () => {
+        tImg.style.transform = "scale(1) translate(0,0)";
+      });
+    } else
+      tFrame.addEventListener(
+        "touchstart",
+        () => tFrame.classList.add("touched"),
+        { passive: true },
+      );
+    tFrame.addEventListener("click", () => {
+      if (scenes[current] !== iScene || animating) return;
+      tFrame.classList.add("touched");
+      setTimeout(advance, 450);
+    });
+    iScene.resetGate = () => tFrame.classList.remove("touched");
+  }
+
