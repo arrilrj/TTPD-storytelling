@@ -67,3 +67,32 @@
       tryLoad(el, urls, 0);
     });
 
+  /* ── CURSOR ── */
+  const cursorDot = document.querySelector(".cursor-dot");
+  const cursorHalo = document.querySelector(".cursor-halo");
+  if (!isTouch && cursorDot && cursorHalo) {
+    let mx = innerWidth / 2,
+      my = innerHeight / 2,
+      dx = mx,
+      dy = my,
+      hx = mx,
+      hy = my;
+    addEventListener("mousemove", (e) => {
+      mx = e.clientX;
+      my = e.clientY;
+      body.classList.remove("cursor-hidden");
+    });
+    addEventListener("mouseleave", () => body.classList.add("cursor-hidden"));
+    addEventListener("mousedown", () => body.classList.add("cursor-active"));
+    addEventListener("mouseup", () => body.classList.remove("cursor-active"));
+    (function tick() {
+      dx += (mx - dx) * 0.35;
+      dy += (my - dy) * 0.35;
+      hx += (mx - hx) * 0.12;
+      hy += (my - hy) * 0.12;
+      cursorDot.style.transform = `translate(${dx}px,${dy}px) translate(-50%,-50%)`;
+      cursorHalo.style.transform = `translate(${hx}px,${hy}px) translate(-50%,-50%)`;
+      requestAnimationFrame(tick);
+    })();
+  } else body.classList.add("cursor-hidden");
+
