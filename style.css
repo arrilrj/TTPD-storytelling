@@ -1446,3 +1446,14 @@ body.cursor-hidden .cursor-halo {
   line-height: 1.35;
 }
 
+/* ── faster stagger ── */
+.end-line--1.word-in {
+  transition-delay: 500ms !important;
+}
+.end-line--2.word-in {
+  transition-delay: 1600ms !important;
+}
+.end-line--3.word-in {
+  transition-delay: 2800ms !important;
+}
+
