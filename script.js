@@ -178,3 +178,14 @@
     .querySelector(".skip")
     ?.addEventListener("click", () => goTo(scenes.length - 1));
 
+  /* ── wheel gate ── */
+  document.addEventListener(
+    "wheel",
+    (e) => {
+      e.preventDefault();
+      if (animating || !isArmed()) return;
+      if (gateOf(current) === "wheel" && e.deltaY !== 0) advance();
+    },
+    { passive: false },
+  );
+
