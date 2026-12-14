@@ -1518,3 +1518,35 @@ body.cursor-hidden .cursor-halo {
   white-space: nowrap;
 }
 
+/* ── restart appears sooner ── */
+.end-copy .restart.word-in {
+  margin-top: 44px;
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 700ms var(--ease-soft),
+    transform 700ms var(--ease-soft),
+    background 300ms var(--ease-soft),
+    color 300ms var(--ease-soft);
+  transition-delay: 5800ms !important;
+}
+.scene--end.active .end-copy .restart {
+  opacity: 1;
+  transform: translateY(0);
+}
+.restart {
+  background: none;
+  border: 1px solid var(--brown);
+  color: var(--brown);
+  font-family: var(--sans);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 15px 30px;
+  cursor: none;
+}
+.restart:hover {
+  background: var(--brown);
+  color: var(--cream);
+}
+
