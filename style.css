@@ -1073,3 +1073,53 @@ body.cursor-hidden .cursor-halo {
   color: var(--cream);
 }
 
+/* ═══ SCENE 09 ═══ */
+.scene--interactive {
+  background: var(--black);
+}
+.tilt-frame {
+  position: relative;
+  width: min(72vw, 660px);
+  height: 68vh;
+  border-radius: 2px;
+  overflow: hidden;
+  box-shadow: 0 50px 100px rgba(0, 0, 0, 0.5);
+  z-index: 1;
+}
+.tilt-image {
+  background-image:
+    linear-gradient(rgba(38, 33, 29, 0.25), rgba(38, 33, 29, 0.55)),
+    linear-gradient(150deg, var(--taupe), var(--gray));
+  transition:
+    transform 120ms linear,
+    filter 400ms var(--ease-soft);
+}
+.hidden-note {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2rem;
+  background: rgba(38, 33, 29, 0);
+  opacity: 0;
+  transition: opacity 500ms var(--ease-soft);
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.3rem;
+  color: var(--cream);
+  z-index: 2;
+}
+.tilt-frame:hover .hidden-note,
+.tilt-frame.touched .hidden-note {
+  opacity: 1;
+  background: rgba(38, 33, 29, 0.5);
+}
+.instruction--corner {
+  position: absolute;
+  left: 8vw;
+  bottom: 6vh;
+  z-index: 2;
+}
+
