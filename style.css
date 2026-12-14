@@ -1123,3 +1123,121 @@ body.cursor-hidden .cursor-halo {
   z-index: 2;
 }
 
+/* ═══ SCENE 10 — FULL SCREEN ═══ */
+.scene--final {
+  padding: 0 !important;
+  background: var(--black);
+  position: relative;
+}
+.brighten-image {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  background-image:
+    linear-gradient(rgba(38, 33, 29, 1), rgba(38, 33, 29, 1)),
+    linear-gradient(180deg, var(--taupe), var(--cream));
+  filter: brightness(0.1);
+  transition: filter 100ms linear;
+  z-index: 1;
+}
+.final-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 80vmax;
+  height: 80vmax;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(
+    circle,
+    rgba(237, 235, 231, 0.05) 0%,
+    rgba(167, 158, 143, 0.02) 35%,
+    transparent 65%
+  );
+  pointer-events: none;
+  z-index: 2;
+  animation: glowBreathe 5s ease-in-out infinite;
+}
+@keyframes glowBreathe {
+  0%,
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: translate(-50%, -50%) scale(1.15);
+  }
+}
+.scene--final.bright .final-glow {
+  opacity: 0;
+  transition: opacity 1s ease-out;
+}
+.scene--final.blinding .final-glow {
+  opacity: 0;
+}
+.final-streaks {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  overflow: hidden;
+}
+.final-streaks span {
+  position: absolute;
+  display: block;
+  width: 1px;
+  background: linear-gradient(
+    180deg,
+    transparent,
+    rgba(237, 235, 231, 0.06),
+    transparent
+  );
+  opacity: 0;
+  animation: streakDrift 8s ease-in-out infinite;
+}
+.final-streaks span:nth-child(1) {
+  left: 28%;
+  top: -10%;
+  height: 45vh;
+  transform: rotate(15deg);
+  animation-delay: 0s;
+  animation-duration: 9s;
+}
+.final-streaks span:nth-child(2) {
+  left: 62%;
+  top: 20%;
+  height: 35vh;
+  transform: rotate(-8deg);
+  animation-delay: 3s;
+  animation-duration: 11s;
+}
+.final-streaks span:nth-child(3) {
+  left: 45%;
+  top: 50%;
+  height: 40vh;
+  transform: rotate(5deg);
+  animation-delay: 6s;
+  animation-duration: 10s;
+}
+@keyframes streakDrift {
+  0% {
+    opacity: 0;
+    transform: rotate(var(--r, 10deg)) translateY(-20px);
+  }
+  30% {
+    opacity: 1;
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(var(--r, 10deg)) translateY(20px);
+  }
+}
+.scene--final.bright .final-streaks {
+  opacity: 0;
+  transition: opacity 1.2s ease-out;
+}
+.scene--final.blinding .final-streaks {
