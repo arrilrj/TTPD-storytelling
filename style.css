@@ -434,3 +434,77 @@ body.cursor-hidden .cursor-halo {
     linear-gradient(160deg, var(--gray), var(--taupe));
 }
 
+/* ═══ ENTER / EXIT ═══ */
+.scene.enter-slide-up {
+  transform: translateY(7vh) scale(1);
+  filter: blur(8px) brightness(0.68);
+  transition-duration: 1200ms, 1200ms, 1200ms;
+}
+.scene.enter-zoom {
+  transform: scale(1.38);
+  filter: blur(30px) brightness(0.32);
+  transition-duration: 1600ms, 1600ms, 1600ms;
+}
+.scene.enter-fade {
+  transform: scale(1);
+  filter: blur(0) brightness(0.45);
+  transition-duration: 1000ms, 1000ms, 1000ms;
+}
+.scene.enter-slide-left {
+  transform: translateX(6vw) scale(1);
+  filter: blur(10px) brightness(0.62);
+  transition-duration: 1300ms, 1300ms, 1300ms;
+}
+.scene.enter-dissolve {
+  transform: scale(1.025);
+  filter: blur(3px) brightness(0.78);
+  transition-duration: 1800ms, 1800ms, 1800ms;
+}
+.scene.enter-snap {
+  transform: scale(1.01);
+  filter: blur(1px) brightness(0.88);
+  transition-duration: 700ms, 700ms, 700ms;
+}
+.scene.enter-slide-up.active,
+.scene.enter-zoom.active,
+.scene.enter-fade.active,
+.scene.enter-slide-left.active,
+.scene.enter-dissolve.active,
+.scene.enter-snap.active {
+  opacity: 1;
+  transform: scale(1) translate(0, 0);
+  filter: blur(0) brightness(1);
+  z-index: 3;
+  pointer-events: auto;
+}
+.scene.exit-slide-up.prev {
+  transform: translateY(-5vh) scale(0.96);
+  filter: blur(12px) brightness(0.48);
+  transition-duration: 1200ms, 1200ms, 1200ms;
+}
+.scene.exit-zoom.prev {
+  transform: scale(0.82);
+  filter: blur(32px) brightness(0.22);
+  transition-duration: 1600ms, 1600ms, 1600ms;
+}
+.scene.exit-fade.prev {
+  transform: scale(1);
+  filter: blur(0) brightness(0);
+  transition-duration: 1000ms, 1000ms, 1000ms;
+}
+.scene.exit-slide-left.prev {
+  transform: translateX(-4vw) scale(0.96);
+  filter: blur(14px) brightness(0.42);
+  transition-duration: 1300ms, 1300ms, 1300ms;
+}
+.scene.exit-dissolve.prev {
+  transform: scale(0.975);
+  filter: blur(3px) brightness(0.65);
+  transition-duration: 1800ms, 1800ms, 1800ms;
+}
+.scene.exit-snap.prev {
+  transform: scale(0.99);
+  filter: blur(1px) brightness(0.75);
+  transition-duration: 700ms, 700ms, 700ms;
+}
+
