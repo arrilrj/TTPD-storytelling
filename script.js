@@ -243,3 +243,34 @@
     { passive: false, capture: true },
   );
 
+  /* ── touch ── */
+  let tsy = null;
+  document.addEventListener(
+    "touchstart",
+    (e) => {
+      if (gateOf(current) !== "draw") tsy = e.touches[0].clientY;
+    },
+    { passive: true },
+  );
+  document.addEventListener(
+    "touchmove",
+    (e) => {
+      if (gateOf(current) !== "draw") e.preventDefault();
+    },
+    { passive: false },
+  );
+  document.addEventListener("touchend", (e) => {
+    if (gateOf(current) === "draw" || tsy === null) return;
+    const ey = e.changedTouches?.[0]?.clientY ?? tsy,
+      dy = tsy - ey;
+    tsy = null;
+    if (animating || !isArmed()) return;
+    const g = gateOf(current);
+    if (g === "wheel-brighten" && scenes[current] === finalScene) {
+      finalBrightness = Math.min(finalBrightness + 0.14, 1.4);
+      updateFinal(finalBrightness);
+      if (finalBrightness >= 1.2) advance();
+    } else if (g === "wheel" && Math.abs(dy) > 40) advance();
+    else if (g === "move") advance();
+  });
+
