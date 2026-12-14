@@ -513,3 +513,22 @@
     iScene.resetGate = () => tFrame.classList.remove("touched");
   }
 
+  /* ── restart ── */
+  document.querySelector(".restart")?.addEventListener("click", () => {
+    fireFlash("to-light");
+    scenes.forEach((s) => {
+      s.classList.remove("active", "prev");
+      ENTER_CLASSES.forEach((c) => s.classList.remove(c));
+      EXIT_CLASSES.forEach((c) => s.classList.remove(c));
+      if (typeof s.resetGate === "function") s.resetGate();
+    });
+    resetFinal();
+    if (tImg) tImg.style.transform = "scale(1) translate(0,0)";
+    dots.forEach((d) => d.classList.remove("active", "visited"));
+    LB_CLASSES.forEach((c) => body.classList.remove(c));
+    current = 0;
+    scenes[0].classList.add("active");
+    armedAt = Date.now();
+    updateProgress();
+  });
+})();
