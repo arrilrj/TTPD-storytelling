@@ -303,3 +303,122 @@
     });
   }
 
+  /* ── draw ── */
+  const drawScene = document.querySelector(".scene--draw"),
+    canvas = document.querySelector(".draw-canvas");
+  if (drawScene && canvas) {
+    const ctx = canvas.getContext("2d");
+    let pts = [],
+      drawing = false,
+      solved = false;
+    function rs() {
+      canvas.width = drawScene.clientWidth;
+      canvas.height = drawScene.clientHeight;
+    }
+    rs();
+    addEventListener("resize", rs);
+    function gp(e) {
+      const r = canvas.getBoundingClientRect(),
+        p = e.touches ? e.touches[0] : e;
+      return { x: p.clientX - r.left, y: p.clientY - r.top };
+    }
+    function ds() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      if (pts.length < 2) return;
+      ctx.strokeStyle = "rgba(237,235,231,0.6)";
+      ctx.lineWidth = 1.5;
+      ctx.lineJoin = "round";
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(pts[0].x, pts[0].y);
+      for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x, pts[i].y);
+      ctx.stroke();
+    }
+    function ec() {
+      if (pts.length < 20) return false;
+      const s = pts[0],
+        e = pts[pts.length - 1];
+      const cx = pts.reduce((a, p) => a + p.x, 0) / pts.length,
+        cy = pts.reduce((a, p) => a + p.y, 0) / pts.length;
+      const rs2 = pts.map((p) => Math.hypot(p.x - cx, p.y - cy)),
+        mr = rs2.reduce((a, b) => a + b, 0) / rs2.length;
+      if (mr < 40) return false;
+      const v = rs2.reduce((s, r) => s + Math.pow(r - mr, 2), 0) / rs2.length;
+      if (Math.sqrt(v) / mr >= 0.4) return false;
+      let ta = 0;
+      for (let i = 1; i < pts.length; i++) {
+        let d =
+          Math.atan2(pts[i].y - cy, pts[i].x - cx) -
+          Math.atan2(pts[i - 1].y - cy, pts[i - 1].x - cx);
+        if (d > Math.PI) d -= Math.PI * 2;
+        if (d < -Math.PI) d += Math.PI * 2;
+        ta += d;
+      }
+      return (
+        Math.hypot(e.x - s.x, e.y - s.y) < mr * 0.9 &&
+        Math.abs(ta) > Math.PI * 1.5
+      );
+    }
+    function cd() {
+      drawing = false;
+      if (solved || scenes[current] !== drawScene) return;
+      if (ec()) {
+        solved = true;
+        drawScene.classList.add("solved");
+        setTimeout(() => {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          pts = [];
+          advance();
+        }, 350);
+      } else {
+        const f = setInterval(() => {
+          ctx.fillStyle = "rgba(38,33,29,0.25)";
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+        }, 40);
+        setTimeout(() => {
+          clearInterval(f);
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          pts = [];
+        }, 350);
+      }
+    }
+    canvas.addEventListener("mousedown", (e) => {
+      if (solved || scenes[current] !== drawScene) return;
+      drawing = true;
+      pts = [gp(e)];
+    });
+    canvas.addEventListener("mousemove", (e) => {
+      if (!drawing || solved) return;
+      pts.push(gp(e));
+      if (pts.length > 400) pts.shift();
+      ds();
+    });
+    addEventListener("mouseup", cd);
+    canvas.addEventListener(
+      "touchstart",
+      (e) => {
+        if (solved || scenes[current] !== drawScene) return;
+        drawing = true;
+        pts = [gp(e)];
+      },
+      { passive: true },
+    );
+    canvas.addEventListener(
+      "touchmove",
+      (e) => {
+        if (!drawing || solved) return;
+        pts.push(gp(e));
+        if (pts.length > 400) pts.shift();
+        ds();
+      },
+      { passive: true },
+    );
+    canvas.addEventListener("touchend", cd);
+    drawScene.resetGate = () => {
+      solved = false;
+      pts = [];
+      drawScene.classList.remove("solved");
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+    };
+  }
+
