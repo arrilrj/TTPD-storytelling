@@ -11,3 +11,6 @@ An interactive scroll-and-play story inspired by The Tortured Poets Department. 
 
 ## Usage
 Open index.html in your browser. No installation needed.
+
+## Built With
+HTML, CSS and JavaScript.
