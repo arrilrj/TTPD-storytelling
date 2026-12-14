@@ -733,3 +733,40 @@ body.cursor-hidden .cursor-halo {
   z-index: 3;
 }
 
+/* ═══ SCENE 04 ═══ */
+.scene--reveal {
+  background: var(--black);
+  justify-content: flex-end;
+}
+.image-frame--04 {
+  left: -6%;
+  right: 30%;
+  top: 0;
+  bottom: 0;
+}
+.reveal-image {
+  clip-path: inset(40% 40% 40% 40% round 2px);
+  transition:
+    clip-path 1600ms var(--ease-soft),
+    filter 1600ms var(--ease-soft);
+  filter: grayscale(0.6) brightness(0.65);
+  background-image:
+    linear-gradient(150deg, rgba(38, 33, 29, 0.2), rgba(38, 33, 29, 0.6)),
+    linear-gradient(200deg, var(--gray), var(--brown));
+}
+.scene--reveal.active .reveal-image {
+  clip-path: inset(0 0 0 0 round 2px);
+  filter: grayscale(0) brightness(1);
+}
+.stacked-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: right;
+}
+.stacked-lines .line {
+  font-family: var(--serif);
+  font-size: clamp(1.8rem, 4.4vw, 3rem);
+  color: var(--cream);
+}
+
