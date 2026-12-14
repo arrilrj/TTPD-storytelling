@@ -690,3 +690,46 @@ body.cursor-hidden .cursor-halo {
   color: var(--cream);
 }
 
+/* ═══ SCENE 03 ═══ */
+.scene--draw {
+  background: var(--black);
+}
+.scene--draw::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at 50% 50%,
+    rgba(90, 110, 150, 0.04),
+    transparent 55%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+.draw-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  touch-action: none;
+}
+.draw-target {
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  border: 1px dashed rgba(167, 158, 143, 0.4);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 1;
+  box-shadow: 0 0 60px rgba(167, 158, 143, 0.06);
+  transition: opacity 400ms var(--ease-soft);
+}
+.scene--draw.solved .draw-target {
+  opacity: 0;
+}
+.scene--draw .scene-copy {
+  z-index: 3;
+}
+
